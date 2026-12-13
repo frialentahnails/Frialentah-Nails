@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,34 +57,40 @@
   <section class="booking">
     <h2>Book Your Appointment</h2>
 
-    <form id="bookingForm" action="https://formsubmit.co/heathergrant202@gmail.com" method="POST">
+    <form
+      id="bookingForm"
+      action="https://formsubmit.co/heathergrant202@gmail.com"
+      method="POST">
 
-      <label>Full Name</label>
-      <input type="text" name="name" required>
+      <input type="hidden" name="_subject" value="New Nail Appointment Request">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://frialentahnails.github.io/Frialentah-Nails/thankyou.html">
 
-      <label>Phone Number</label>
-      <input type="tel" name="phone" required>
+      <label for="booking-name">Full Name</label>
+      <input type="text" id="booking-name" name="name" required>
 
-      <label>Select Service</label>
+      <label for="booking-phone">Phone Number</label>
+      <input type="tel" id="booking-phone" name="phone" required>
+
+      <label for="service">Select Service</label>
       <select id="service" name="service" required>
         <option value="">Choose one</option>
-        <option>French</option>
-        <option>Ombré</option>
-        <option>Plain</option>
-        <option>Full Detailed</option>
-        <option>Junks</option>
-        <option>Minimal Detail</option>
+        <option value="French">French</option>
+        <option value="Ombré">Ombré</option>
+        <option value="Plain">Plain</option>
+        <option value="Full Detailed">Full Detailed</option>
+        <option value="Junks">Junks</option>
+        <option value="Minimal Detail">Minimal Detail</option>
       </select>
 
-      <label>Appointment Date</label>
+      <label for="date">Appointment Date</label>
       <input type="date" id="date" name="date" required>
 
-      <label>Preferred Time</label>
+      <label for="time">Preferred Time</label>
       <input type="time" id="time" name="time" required>
 
-      <input type="hidden" name="_captcha" value="false">
-
       <button type="submit" class="book-btn">Book Appointment</button>
+
     </form>
   </section>
 
@@ -94,7 +101,7 @@
     <img src="cashapp-qr.jpeg" class="qr-code" alt="Cash App QR Code">
   </section>
 
-  <!-- REVIEWS (NO FAKE ONES) -->
+  <!-- REVIEWS -->
   <section class="reviews">
     <h2>Client Reviews 💖</h2>
     <p style="color:#ff4da6; font-weight:bold;">
@@ -106,51 +113,55 @@
   <section class="add-review">
     <h2>Leave a Review ✨</h2>
 
-    <form action="https://formsubmit.co/heathergrant202@gmail.com" method="POST">
+    <form
+      id="reviewForm"
+      action="https://formsubmit.co/heathergrant202@gmail.com"
+      method="POST">
 
-      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="hidden" name="_subject" value="New Customer Review">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://frialentahnails.github.io/Frialentah-Nails/thankyou.html">
 
-      <textarea name="review" placeholder="Write your review..." required></textarea>
+      <label for="review-name">Your Name</label>
+      <input type="text" id="review-name" name="name" placeholder="Your Name" required>
 
-      <select name="rating" required>
+      <label for="review-text">Your Review</label>
+      <textarea id="review-text" name="review" placeholder="Write your review..." required></textarea>
+
+      <label for="rating">Rating</label>
+      <select id="rating" name="rating" required>
         <option value="">Rating</option>
-        <option>★★★★★</option>
-        <option>★★★★☆</option>
-        <option>★★★☆☆</option>
-        <option>★★☆☆☆</option>
-        <option>★☆☆☆☆</option>
+        <option value="5 Stars">★★★★★</option>
+        <option value="4 Stars">★★★★☆</option>
+        <option value="3 Stars">★★★☆☆</option>
+        <option value="2 Stars">★★☆☆☆</option>
+        <option value="1 Star">★☆☆☆☆</option>
       </select>
 
-      <input type="hidden" name="_captcha" value="false">
-
       <button type="submit">Submit Review</button>
+
     </form>
   </section>
 
   <!-- SCRIPT -->
   <script>
-    // auto-fill service buttons
-    document.querySelectorAll(".service-item button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("service").value = btn.textContent;
+    // Service buttons automatically select the service
+    document.querySelectorAll(".service-item button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("service").value = button.textContent.trim();
       });
     });
 
-    // prevent past dates
+    // Prevent customers from selecting past dates
     const dateInput = document.getElementById("date");
-    dateInput.min = new Date().toISOString().split("T")[0];
 
-    // submit + redirect to thank you page
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+    const today = new Date();
+    const localDate =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
 
-      fetch(this.action, {
-        method: "POST",
-        body: new FormData(this)
-      }).then(() => {
-        window.location.href = "thankyou.html";
-      });
-    });
+    dateInput.min = localDate;
   </script>
 
 </body>
