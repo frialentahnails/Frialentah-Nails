@@ -1,156 +1,192 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frialentahs Nails</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <h1>Frialentahs Nails</h1>
-    <p>Where your nails meet paradise ✨</p>
-    <a href="sms:6787248587" class="phone-link">💬 Text for questions</a>
-  </header>
+<header>
+  <h1>Frialentahs Nails</h1>
+  <p>Where your nails meet paradise ✨</p>
+</header>
 
-  <!-- SERVICES -->
-  <section class="services">
-    <h2>Our Services</h2>
+<nav>
+  <a href="#services">Services</a>
+  <a href="#booking">Book</a>
+  <a href="#payment">Payment</a>
+  <a href="#reviews">Reviews</a>
+</nav>
 
-    <div class="service-item">
-      <button type="button">French</button>
-      <p class="price">$30</p>
-    </div>
+<main>
 
-    <div class="service-item">
-      <button type="button">Ombré</button>
-      <p class="price">$35</p>
-    </div>
+<section id="services">
+  <h2>Our Services 💅</h2>
 
-    <div class="service-item">
-      <button type="button">Plain</button>
-      <p class="price">$25</p>
-    </div>
+  <div class="service">
+    <h3>French</h3>
+    <p>$30</p>
+    <button type="button" onclick="chooseService('French')">Book French</button>
+  </div>
 
-    <div class="service-item">
-      <button type="button">Full Detailed</button>
-      <p class="price">$45</p>
-    </div>
+  <div class="service">
+    <h3>Ombré</h3>
+    <p>$35</p>
+    <button type="button" onclick="chooseService('Ombré')">Book Ombré</button>
+  </div>
 
-    <div class="service-item">
-      <button type="button">Junks</button>
-      <p class="price">$40</p>
-    </div>
+  <div class="service">
+    <h3>Plain</h3>
+    <p>$25</p>
+    <button type="button" onclick="chooseService('Plain')">Book Plain</button>
+  </div>
 
-    <div class="service-item">
-      <button type="button">Minimal Detail</button>
-      <p class="price">$35</p>
-    </div>
-  </section>
+  <div class="service">
+    <h3>Full Detailed</h3>
+    <p>$45</p>
+    <button type="button" onclick="chooseService('Full Detailed')">Book Full Detailed</button>
+  </div>
 
-  <!-- BOOKING -->
-  <section class="booking">
-    <h2>Book Your Appointment</h2>
+  <div class="service">
+    <h3>Junks</h3>
+    <p>$40</p>
+    <button type="button" onclick="chooseService('Junks')">Book Junks</button>
+  </div>
 
-    <form id="bookingForm" action="https://formsubmit.co/heathergrant202@gmail.com" method="POST">
+  <div class="service">
+    <h3>Minimal Detail</h3>
+    <p>$35</p>
+    <button type="button" onclick="chooseService('Minimal Detail')">Book Minimal Detail</button>
+  </div>
+</section>
 
-      <label>Full Name</label>
-      <input type="text" name="name" required>
+<section id="booking">
+  <h2>Book Your Appointment 💖</h2>
 
-      <label>Phone Number</label>
-      <input type="tel" name="phone" required>
+  <form action="https://formsubmit.co/heathergrant202@gmail.com"
+        method="POST">
 
-      <label>Select Service</label>
-      <select id="service" name="service" required>
-        <option value="">Choose one</option>
-        <option>French</option>
-        <option>Ombré</option>
-        <option>Plain</option>
-        <option>Full Detailed</option>
-        <option>Junks</option>
-        <option>Minimal Detail</option>
-      </select>
+    <input type="hidden" name="_subject" value="New Nail Appointment Request">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next"
+           value="https://frialentahnails.github.io/Frialentah-Nails/thankyou.html">
 
-      <label>Appointment Date</label>
-      <input type="date" id="date" name="date" required>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="Full Name" required>
 
-      <label>Preferred Time</label>
-      <input type="time" id="time" name="time" required>
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="Phone Number" required>
 
-      <input type="hidden" name="_captcha" value="false">
+    <label for="service">Choose Your Service</label>
+    <select id="service" name="Service" required>
+      <option value="">Select a service</option>
+      <option>French - $30</option>
+      <option>Ombré - $35</option>
+      <option>Plain - $25</option>
+      <option>Full Detailed - $45</option>
+      <option>Junks - $40</option>
+      <option>Minimal Detail - $35</option>
+    </select>
 
-      <button type="submit" class="book-btn">Book Appointment</button>
-    </form>
-  </section>
+    <label for="date">Preferred Appointment Date</label>
+    <input type="date" id="date" name="Appointment Date" required>
 
-  <!-- PAYMENT -->
-  <section class="payment">
-    <h2>Payment</h2>
-    <p><strong>$heather5366</strong></p>
-    <img src="cashapp-qr.jpeg" class="qr-code" alt="Cash App QR Code">
-  </section>
+    <label for="time">Preferred Appointment Time</label>
+    <input type="time" id="time" name="Preferred Time" required>
 
-  <!-- REVIEWS (NO FAKE ONES) -->
-  <section class="reviews">
-    <h2>Client Reviews 💖</h2>
-    <p style="color:#ff4da6; font-weight:bold;">
-      Be the first to leave a review ✨
-    </p>
-  </section>
+    <label for="notes">Additional Details</label>
+    <textarea id="notes" name="Additional Details"
+              placeholder="Nail design ideas, length, etc."></textarea>
 
-  <!-- REVIEW FORM -->
-  <section class="add-review">
-    <h2>Leave a Review ✨</h2>
+    <button type="submit">Send Booking Request 💌</button>
+  </form>
+</section>
 
-    <form action="https://formsubmit.co/heathergrant202@gmail.com" method="POST">
+<section id="payment">
+  <h2>Payment 💸</h2>
+  <p>Cash App: <strong>$heather5366</strong></p>
+  <p>Scan the QR code below to pay.</p>
 
-      <input type="text" name="name" placeholder="Your Name" required>
+  <img src="cashapp-qr.jpeg"
+       alt="Frialentahs Nails Cash App QR Code"
+       class="qr-code">
+</section>
 
-      <textarea name="review" placeholder="Write your review..." required></textarea>
+<section id="reviews">
+  <h2>Customer Reviews 🌸</h2>
+  <p>Have you booked with Frialentahs Nails? Share your honest experience!</p>
 
-      <select name="rating" required>
-        <option value="">Rating</option>
-        <option>★★★★★</option>
-        <option>★★★★☆</option>
-        <option>★★★☆☆</option>
-        <option>★★☆☆☆</option>
-        <option>★☆☆☆☆</option>
-      </select>
+  <form action="https://formsubmit.co/heathergrant202@gmail.com"
+        method="POST">
 
-      <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="New Customer Review">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next"
+           value="https://frialentahnails.github.io/Frialentah-Nails/thankyou.html">
 
-      <button type="submit">Submit Review</button>
-    </form>
-  </section>
+    <label for="review-name">Name</label>
+    <input type="text" id="review-name" name="Customer Name" required>
 
-  <!-- SCRIPT -->
-  <script>
-    // auto-fill service buttons
-    document.querySelectorAll(".service-item button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("service").value = btn.textContent;
-      });
+    <label for="rating">Rating</label>
+    <select id="rating" name="Rating" required>
+      <option value="">Choose a rating</option>
+      <option>⭐⭐⭐⭐⭐</option>
+      <option>⭐⭐⭐⭐</option>
+      <option>⭐⭐⭐</option>
+      <option>⭐⭐</option>
+      <option>⭐</option>
+    </select>
+
+    <label for="review">Your Review</label>
+    <textarea id="review" name="Review" rows="5"
+              placeholder="Tell us about your experience..."
+              required></textarea>
+
+    <button type="submit">Submit Review 💕</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Frialentahs Nails | Where your nails meet paradise ✨</p>
+  <a href="sms:">💬 Text for questions</a>
+</footer>
+
+<script>
+  function chooseService(service) {
+    document.getElementById("booking").scrollIntoView({
+      behavior: "smooth"
     });
 
-    // prevent past dates
-    const dateInput = document.getElementById("date");
-    dateInput.min = new Date().toISOString().split("T")[0];
+    const select = document.getElementById("service");
+    select.value = service;
 
-    // submit + redirect to thank you page
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+    if (!select.value) {
+      select.value = service + " - " +
+        ({
+          "French": "$30",
+          "Ombré": "$35",
+          "Plain": "$25",
+          "Full Detailed": "$45",
+          "Junks": "$40",
+          "Minimal Detail": "$35"
+        }[service]);
+    }
+  }
 
-      fetch(this.action, {
-        method: "POST",
-        body: new FormData(this)
-      }).then(() => {
-        window.location.href = "thankyou.html";
-      });
-    });
-  </script>
+  const dateInput = document.getElementById("date");
+  const today = new Date();
+  const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  dateInput.min = localDate;
+</script>
 
 </body>
 </html>
